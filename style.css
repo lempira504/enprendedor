@@ -1,4 +1,6 @@
-/* Base Resets & Variables */
+/* ==========================================================================
+   1. Base Resets & Variables
+   ========================================================================== */
 * {
     margin: 0;
     padding: 0;
@@ -37,7 +39,9 @@ ul {
     padding: 0 2rem;
 }
 
-/* Navigation */
+/* ==========================================================================
+   2. Desktop Navigation Layout
+   ========================================================================== */
 .navbar {
     background-color: var(--white);
     padding: 1.5rem 0;
@@ -51,6 +55,7 @@ ul {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    position: relative; /* Essential anchor for mobile absolute placement */
 }
 
 .logo {
@@ -65,11 +70,46 @@ ul {
     gap: 2rem;
 }
 
+/* Desktop Link Colors */
+.nav-links a {
+    color: var(--text-light);
+    font-weight: 500;
+    transition: var(--transition);
+}
+
 .nav-links a:hover {
     color: var(--primary-color);
 }
 
-/* Buttons */
+/* ==========================================================================
+   3. CSS-Only Toggle Controls (Hidden on Desktop)
+   ========================================================================== */
+.menu-checkbox {
+    display: none;
+}
+
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 24px;
+    height: 18px;
+    background: transparent;
+    cursor: pointer;
+    z-index: 110;
+}
+
+.menu-toggle .bar {
+    height: 2px;
+    width: 100%;
+    background-color: var(--text-dark);
+    border-radius: 2px;
+    transition: var(--transition);
+}
+
+/* ==========================================================================
+   4. UI Components (Buttons, Hero, Features, Footer)
+   ========================================================================== */
 .btn-primary, .btn-secondary, .btn-outline {
     display: inline-block;
     padding: 0.75rem 1.5rem;
@@ -106,7 +146,6 @@ ul {
     color: var(--text-dark);
 }
 
-/* Hero Section */
 .hero {
     padding: 8rem 0;
     text-align: center;
@@ -134,7 +173,6 @@ ul {
     gap: 1rem;
 }
 
-/* Features Section */
 .features {
     padding: 6rem 0;
     background-color: var(--bg-light);
@@ -170,7 +208,6 @@ ul {
     color: var(--text-light);
 }
 
-/* CTA Footer */
 .cta-footer {
     padding: 6rem 0 2rem;
     text-align: center;
@@ -198,17 +235,99 @@ ul {
     margin-bottom: 0 !important;
 }
 
-/* Responsive Breakpoints */
+/* ==========================================================================
+   5. Responsive Breakpoints & Mobile Dropdown Overrides
+   ========================================================================== */
 @media (max-width: 768px) {
+    /* Reveal the checkbox hamburger toggle */
+    .menu-toggle {
+        display: flex;
+    }
+
+    /* Transform navigation container into mobile dropdown panel */
+    .nav-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--white);
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        border-top: 1px solid #e5e7eb;
+        padding: 1.5rem 0;
+        
+        /* Hidden layout parameters for transition */
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: var(--transition);
+    }
+
+    /* Trigger layout reveal when checkbox is checked */
+    .menu-checkbox:checked ~ .nav-menu {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .nav-links {
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 0 1.5rem;
+    }
+
+    .nav-links li {
+        width: 100%;
+    }
+
+    /* CRITICAL COLOR FIX: Forced high contrast mobile links override */
+    .nav-menu .nav-links a {
+        display: block;
+        color: var(--text-dark) !important; 
+        font-weight: 600;
+        font-size: 1.1rem;
+        padding: 0.75rem 1rem;
+        border-radius: 6px;
+        text-align: left;
+    }
+
+    /* Interactive tap feedback styles */
+    .nav-menu .nav-links a:hover,
+    .nav-menu .nav-links a:active {
+        color: var(--primary-color) !important;
+        background-color: #f3f4f6;
+    }
+
+    /* Convert "Get Started" layout button to standard mobile button styling */
+    .nav-menu .nav-links li a.btn-secondary {
+        background-color: var(--primary-color);
+        color: var(--white) !important;
+        text-align: center;
+        margin-top: 0.5rem;
+    }
+
+    .nav-menu .nav-links li a.btn-secondary:hover {
+        background-color: var(--primary-hover);
+    }
+
+    /* Animated hamburger transforms into an 'X' shape */
+    .menu-checkbox:checked ~ .menu-toggle .bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+    
+    .menu-checkbox:checked ~ .menu-toggle .bar:nth-child(2) {
+        opacity: 0;
+    }
+    
+    .menu-checkbox:checked ~ .menu-toggle .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+
+    /* Layout scaling down parameters for small viewports */
     .hero-content h1 {
         font-size: 2.5rem;
     }
     
     .hero-buttons {
         flex-direction: column;
-    }
-    
-    .nav-links {
-        display: none; /* Simplification for small screens */
     }
 }

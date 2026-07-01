@@ -9,7 +9,7 @@
 <body>
 
     <!-- Header / Navigation -->
-    <header class="navbar">
+    <!-- <header class="navbar">
         <div class="container">
             <a href="#" class="logo">LaunchPad</a>
             <nav>
@@ -20,8 +20,30 @@
                 </ul>
             </nav>
         </div>
-    </header>
+    </header> -->
+<!-- Header / Navigation -->
+    <header class="navbar">
+        <div class="container">
+            <a href="#" class="logo">LaunchPad</a>
+            
+            <!-- CSS-only Toggle Mechanism -->
+            <input type="checkbox" id="menu-checkbox" class="menu-checkbox">
+            <label for="menu-checkbox" class="menu-toggle" aria-label="Toggle navigation">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </label>
 
+            <!-- Navigation Links -->
+            <nav class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact" class="btn-secondary">Get Started</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
     <!-- Hero Section -->
     <section class="hero">
         <div class="container hero-content">
